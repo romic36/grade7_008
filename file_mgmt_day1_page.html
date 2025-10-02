@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 1: File Extensions & Cloud Storage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeIn 0.6s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .section:nth-child(2) { animation-delay: 0.1s; }
+        .section:nth-child(3) { animation-delay: 0.2s; }
+        .section:nth-child(4) { animation-delay: 0.3s; }
+        .section:nth-child(5) { animation-delay: 0.4s; }
+        .section:nth-child(6) { animation-delay: 0.5s; }
+
+        .section h2 {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            font-size: 1.5em;
+        }
+
+        .bullet-point {
+            background: #f8f9ff;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s;
+        }
+
+        .bullet-point:hover {
+            transform: translateX(5px);
+            background: #eef1ff;
+        }
+
+        .bullet-point strong {
+            color: #764ba2;
+            font-size: 1.1em;
+        }
+
+        .recitation-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .recitation-box h3 {
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .recitation-box p {
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .demo-step {
+            background: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        .demo-step strong {
+            color: #ff6b6b;
+        }
+
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .glossary-item {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #667eea;
+        }
+
+        .glossary-item.star {
+            background: #fff4e6;
+            border-color: #ff9800;
+        }
+
+        .glossary-item h4 {
+            color: #764ba2;
+            margin-bottom: 8px;
+            font-size: 1.2em;
+        }
+
+        .star-icon {
+            color: #ff9800;
+            margin-right: 5px;
+        }
+
+        .takeaway-list {
+            list-style: none;
+        }
+
+        .takeaway-list li {
+            background: #e8f5e9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-left: 4px solid #4caf50;
+            font-size: 1.1em;
+        }
+
+        .takeaway-list li::before {
+            content: "✓ ";
+            color: #4caf50;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-right: 10px;
+        }
+
+        .video-suggestion {
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .video-suggestion h3 {
+            margin-bottom: 10px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-btn:hover {
+            background: #764ba2;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .section h2 {
+                font-size: 1.4em;
+            }
+            
+            .glossary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📁 Day 1: File Extensions & Cloud Storage</h1>
+            <p><strong>Grade 7 Computer Education</strong> | Topic: File Management</p>
+        </div>
+
+        <!-- Section 1: Introduction -->
+        <div class="section" id="intro">
+            <h2><span class="icon">🎯</span> What We'll Learn Today</h2>
+            
+            <div class="bullet-point">
+                <strong>File Extensions</strong> - The secret codes that tell your computer what type of file it is
+            </div>
+            
+            <div class="bullet-point">
+                <strong>Common File Types</strong> - Learn about .docx, .pdf, .jpg, and .txt files
+            </div>
+            
+            <div class="bullet-point">
+                <strong>Cloud Storage Basics</strong> - Store your files on the internet using Google Drive
+            </div>
+
+            <div class="recitation-box">
+                <h3>🤔 Think About This...</h3>
+                <p>When you download a photo from Facebook or save a document from the internet, how does your computer know what type of file it is? How does it know which program to use to open it?</p>
+            </div>
+        </div>
+
+        <!-- Section 2: File Extensions Explained -->
+        <div class="section" id="extensions">
+            <h2><span class="icon">🔍</span> Understanding File Extensions</h2>
+            
+            <div class="bullet-point">
+                <strong>What is a File Extension?</strong> It's the letters after the dot (.) at the end of a file name, like "Report<span style="color: #ff6b6b;">.docx</span>" or "Photo<span style="color: #ff6b6b;">.jpg</span>"
+            </div>
+            
+            <div class="bullet-point">
+                <strong>Why Do They Matter?</strong> File extensions tell your computer which program to use - Word for .docx files, image viewers for .jpg files, Adobe Reader for .pdf files
+            </div>
+            
+            <div class="bullet-point">
+                <strong>Important Rule:</strong> NEVER change or delete file extensions! If you change "Report.docx" to "Report.jpg", the file will break and won't open correctly
+            </div>
+
+            <div class="recitation-box">
+                <h3>💬 PAUSE & DISCUSS</h3>
+                <p><strong>Question:</strong> Has anyone ever tried to open a file but got an error message? What do you think went wrong? Could it have been a file extension problem?</p>
+            </div>
+
+            <div class="demo-step">
+                <strong>Teacher Demo Point:</strong> Show students how to enable "File name extensions" in File Explorer (View tab → Check "File name extensions")
+            </div>
+        </div>
+
+        <!-- Section 3: Common File Types -->
+        <div class="section" id="types">
+            <h2><span class="icon">📄</span> File Types You'll Use Every Day</h2>
+            
+            <div class="bullet-point">
+                <strong>.docx</strong> - Microsoft Word documents | Used for: essays, reports, letters, and any formatted text
+            </div>
+            
+            <div class="bullet-point">
+                <strong>.pdf</strong> - Portable Document Format | Used for: documents that need to look exactly the same on any device (forms, certificates, ebooks)
+            </div>
+            
+            <div class="bullet-point">
+                <strong>.jpg (or .jpeg)</strong> - Image files | Used for: photos, pictures, memes, screenshots
+            </div>
+
+            <div class="bullet-point">
+                <strong>.txt</strong> - Plain text files | Used for: simple notes without any formatting (no bold, colors, or fonts)
+            </div>
+
+            <div class="recitation-box">
+                <h3>🎮 QUICK ACTIVITY</h3>
+                <p><strong>Pair & Share:</strong> Turn to your seatmate. Each of you name one file you've used this week (photo, document, etc.). Can you guess what file extension it had? Discuss for 1 minute!</p>
+            </div>
+
+            <div class="demo-step">
+                <strong>Teacher Demo Point:</strong> Create sample files (.txt, .docx) on screen and show students the extensions. Right-click → Properties to see file type information.
+            </div>
+        </div>
+
+        <!-- Section 4: Cloud Storage Introduction -->
+        <div class="section" id="cloud">
+            <h2><span class="icon">☁️</span> What is Cloud Storage?</h2>
+            
+            <div class="bullet-point">
+                <strong>Cloud Storage Definition:</strong> Saving your files on the internet instead of only on your computer's hard drive
+            </div>
+            
+            <div class="bullet-point">
+                <strong>Access Anywhere:</strong> You can open your files from any device with internet - your phone, a friend's computer, school computers, or internet cafes
+            </div>
+            
+            <div class="bullet-point">
+                <strong>Protection from Loss:</strong> Even if your computer breaks or your USB gets lost, your files are safe online
+            </div>
+
+            <div class="bullet-point">
+                <strong>Google Drive:</strong> A free cloud storage service that gives you 15GB of space to store files online
+            </div>
+
+            <div class="video-suggestion">
+                <h3>📺 Video Time (3-5 minutes)</h3>
+                <p><strong>Watch:</strong> "What is Cloud Storage?" or "Google Drive for Beginners"</p>
+                <p><strong>Think about while watching:</strong> How is cloud storage different from saving files on your computer? What are the benefits you notice?</p>
+            </div>
+
+            <div class="recitation-box">
+                <h3>💭 REFLECTION QUESTION</h3>
+                <p><strong>Imagine this scenario:</strong> You're at your lola's house and realize you need to print a school report that's due tomorrow. Your laptop is at home. If you saved your report to Google Drive, could you still print it? How?</p>
+            </div>
+
+            <div class="demo-step">
+                <strong>Teacher Demo Point:</strong> Open drive.google.com, show the interface, upload a file, and demonstrate opening it. Show that the original file is still on the computer too!
+            </div>
+        </div>
+
+        <!-- Section 5: Hands-On Practice Preview -->
+        <div class="section" id="practice">
+            <h2><span class="icon">💻</span> What You'll Do Today (Hands-On Practice)</h2>
+            
+            <div class="bullet-point">
+                <strong>Step 1:</strong> Enable file extensions view on your computer so you can see the file types
+            </div>
+            
+            <div class="bullet-point">
+                <strong>Step 2:</strong> Create three different types of files (.txt, .docx, .jpg) and identify their extensions
+            </div>
+            
+            <div class="bullet-point">
+                <strong>Step 3:</strong> Log in to Google Drive using your school account
+            </div>
+
+            <div class="bullet-point">
+                <strong>Step 4:</strong> Upload all three files to your Google Drive and verify they open correctly
+            </div>
+
+            <div class="recitation-box">
+                <h3>⚠️ COMMON MISTAKES TO AVOID</h3>
+                <p><strong>1.</strong> Don't change the file extension when renaming files - you'll break them!</p>
+                <p><strong>2.</strong> Make sure you're signed into the correct Google account (your school account, not your gaming account!)</p>
+                <p><strong>3.</strong> Wait for uploads to complete before closing your browser</p>
+            </div>
+        </div>
+
+        <!-- Glossary Section -->
+        <div class="section" id="glossary">
+            <h2><span class="icon">📚</span> Key Terms to Remember</h2>
+            
+            <div class="glossary-grid">
+                <div class="glossary-item star">
+                    <h4><span class="star-icon">⭐</span>File Extension</h4>
+                    <p>The letters after the dot in a file name that tell the computer what type of file it is (.docx, .jpg, .pdf)</p>
+                </div>
+
+                <div class="glossary-item star">
+                    <h4><span class="star-icon">⭐</span>Cloud Storage</h4>
+                    <p>Saving files on the internet so you can access them from any device with an internet connection</p>
+                </div>
+
+                <div class="glossary-item star">
+                    <h4><span class="star-icon">⭐</span>Google Drive</h4>
+                    <p>A free cloud storage service by Google that gives you space to store and share files online</p>
+                </div>
+
+                <div class="glossary-item star">
+                    <h4><span class="star-icon">⭐</span>.docx</h4>
+                    <p>File extension for Microsoft Word documents used for essays, reports, and formatted text</p>
+                </div>
+
+                <div class="glossary-item">
+                    <h4>.pdf</h4>
+                    <p>Portable Document Format - keeps documents looking exactly the same on any device</p>
+                </div>
+
+                <div class="glossary-item">
+                    <h4>.jpg (or .jpeg)</h4>
+                    <p>Common file extension for digital photos and images</p>
+                </div>
+
+                <div class="glossary-item">
+                    <h4>.txt</h4>
+                    <p>Plain text file with no formatting - can be opened by any basic text editor</p>
+                </div>
+
+                <div class="glossary-item">
+                    <h4>Upload</h4>
+                    <p>Sending a file FROM your computer TO the internet or cloud storage</p>
+                </div>
+
+                <div class="glossary-item">
+                    <h4>Download</h4>
+                    <p>Getting a file FROM the internet or cloud storage TO your computer</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Takeaways Section -->
+        <div class="section" id="takeaways">
+            <h2><span class="icon">✅</span> By the End of Today, You Should Be Able To...</h2>
+            
+            <ul class="takeaway-list">
+                <li>Identify file extensions (.txt, .docx, .pdf, .jpg) by looking at the end of file names</li>
+                <li>Explain why file extensions are important and what happens if they're changed</li>
+                <li>Access Google Drive through a web browser using your Google account</li>
+                <li>Upload files from your computer to Google Drive successfully</li>
+                <li>Understand that cloud storage lets you access files from any device with internet</li>
+            </ul>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <button class="nav-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑ Back to Top</button>
+            <button class="nav-btn" onclick="alert('Ready for hands-on practice! Follow the teacher\'s demonstration.')">🚀 Start Practice</button>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Track which sections have been viewed
+        const sections = document.querySelectorAll('.section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => observer.observe(section));
+    </script>
+</body>
+</html>
